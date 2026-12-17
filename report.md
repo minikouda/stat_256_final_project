@@ -379,8 +379,6 @@ For an applied study, a useful next step is to ask whether the strength of the o
 
 The [project repository](https://github.com/minikouda/stat_256_final_project) contains the manuscript, figures, estimation code and saved predictions. From the repository root, run \texttt{python3 replication/verify\_table.py} to reproduce Table 1 from the saved forecasts. The script matches predictions by final window and state assignment. The README gives instructions for rebuilding the figures and fitting the models from the [EIA workbook](https://www.eia.gov/electricity/data/state/xls/861m/HS861M%202010-.xlsx). It also records the workbook checksum because EIA revises historical observations.
 
-For replication questions, contact Shizhe Zhang at [shizhe\_zhang@berkeley.edu](mailto:shizhe_zhang@berkeley.edu).
-
 \newpage
 
 # References {.unnumbered}
