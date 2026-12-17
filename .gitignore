@@ -7,3 +7,4 @@ __pycache__/
 *.xlsx
 /fresh_full/
 /fresh_ablation/
+/presentation/

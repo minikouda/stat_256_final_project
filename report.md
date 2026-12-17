@@ -76,8 +76,8 @@ The corresponding average treatment effect is the early cohort's mean under trea
 
 We allow each unit to have its own level and each date to have its own effect. Common factors can affect units differently according to their loadings. We write
 \[
- M=\eta\mathbf 1^\top+\mathbf 1\gamma^\top+L+F_0,\qquad
- \operatorname{rank}(L)\le r,\quad \|F_0\|_F\le\Delta.
+ M=\eta\mathbf 1^\top+\mathbf 1\gamma^\top+L+Q,\qquad
+ \operatorname{rank}(L)\le r,\quad \|Q\|_F\le\Delta.
 \]
 Here \(L\) denotes the interaction matrix when it appears in the model, and the later cohort when it appears in a block label. The bound \(\Delta\) limits systematic departures from low rank across the entire panel, including missing cells. We first set \(\Delta=0\) and treat the observed means as known.
 
@@ -96,13 +96,13 @@ The later districts give us a second comparison. Suppose their mean rises from 2
 \]
 The six observed block means now give us evidence of different responses to a common change. The difficulty is that this contrast involves a different cohort and a different pair of dates from the ones in our target.
 
-We can see exactly how much of this contrast enters the additive least-squares prediction \(U\) based on all six blocks. Let \(h,\ell\) be the numbers of units in \(H,L\) and \(p,q\) the numbers of dates in \(P,I\). Then
+We can see exactly how much of this contrast enters the additive least-squares prediction \(U\) based on all six blocks. Let \(n_H,n_L\) be the numbers of units in \(H,L\) and \(T_P,T_I\) the numbers of dates in \(P,I\). Then
 \[
- U=B+\frac{\ell q}{(h+\ell)(p+q)}D_{\rm mid}. \tag{2}
+ U=B+\frac{n_L T_I}{(n_H+n_L)(T_P+T_I)}D_{\rm mid}. \tag{2}
 \]
 In a balanced panel the coefficient is \(1/4\), giving \(U=32.75\). Recovering the full mean still requires the interactions involving the missing outcomes.
 
-To derive (2), consider weights that are constant within each observed block. Six block means and five independent additive effects leave one direction orthogonal to the additive model. The weights of \(D_{\rm mid}\) span this direction because they sum to zero within every cohort and time window. In cell coordinates their squared norm is \((h^{-1}+\ell^{-1})(p^{-1}+q^{-1})\). Their inner product with the weights of \(B\) is \(-1/(hp)\), since only \(HP\) enters both contrasts. Subtracting the projection of the weights of \(B\) onto this direction gives (2).
+To derive (2), consider weights that are constant within each observed block. Six block means and five independent additive effects leave one direction orthogonal to the additive model. The weights of \(D_{\rm mid}\) span this direction because they sum to zero within every cohort and time window. In cell coordinates their squared norm is \((n_H^{-1}+n_L^{-1})(T_P^{-1}+T_I^{-1})\). Their inner product with the weights of \(B\) is \(-1/(n_H T_P)\), since only \(HP\) enters both contrasts. Subtracting the projection of the weights of \(B\) onto this direction gives (2).
 
 ## Removing unit and time effects
 
@@ -194,18 +194,18 @@ Its nonzero singular values have order \(s^2/n\). We assume bounded remaining lo
 
 For each observation scheme we measure precision by the smallest worst-case root mean squared error (RMSE) among all estimators based on that scheme,
 \[
- h_\Omega=\inf_{\widehat\mu}\sup_{M\in\mathcal M}
+ \mathfrak R_\Omega=\inf_{\widehat\mu}\sup_{M\in\mathcal M}
  \bigl\{\mathbb E_M[(\widehat\mu-\mu(M))^2]\bigr\}^{1/2}.
 \]
-An estimator with access to the staircase can always discard the intermediate observations. Thus \(h_{\rm full}\le h_{\rm strips}\). The size of the difference depends on \(s\).
+An estimator with access to the staircase can always discard the intermediate observations. Thus \(\mathfrak R_{\rm full}\le \mathfrak R_{\rm strips}\). The size of the difference depends on \(s\).
 
 \Needspace{10\baselineskip}
 
 **Theorem 2 (Estimation rates).** Under the preceding factor and noise assumptions, take \(1\le s\le\bar c n\) and \(0\le\Delta\le\bar c n\) with the model bounds fixed. Up to constant factors, the two minimax errors satisfy
 \[
  \begin{aligned}
- h_{\rm full}&\asymp\min\!\left\{1,\frac{\sigma+\Delta}{s}+\frac{\sigma^2\sqrt n}{s^2}\right\},\\
- h_{\rm strips}&\asymp\min\!\left\{1,\frac{(\sigma+\Delta)n}{s^2}\right\}.
+ \mathfrak R_{\rm full}&\asymp\min\!\left\{1,\frac{\sigma+\Delta}{s}+\frac{\sigma^2\sqrt n}{s^2}\right\},\\
+ \mathfrak R_{\rm strips}&\asymp\min\!\left\{1,\frac{(\sigma+\Delta)n}{s^2}\right\}.
  \end{aligned}
 \]
 
@@ -248,7 +248,7 @@ We use the specification of Athey et al. (2021) with unit and time effects and n
 \]
 The nuclear norm \(\|L\|_*\) sums the singular values of the interaction. The fixed effects carry no penalty. We use half the sum of squared residuals so that removing a block in Section 5 leaves the cost of a unit of nuclear norm unchanged at a fixed \(\lambda\).
 
-Every positive penalty centers the fitted interaction across both units and dates. For example, let \(P\) be the orthogonal projection that subtracts column means. The fixed effects absorb \(L-PL\), leaving the residuals unchanged. Since \(L^\top L-L^\top PL=L^\top(I-P)L\) is positive semidefinite, centering can only reduce the singular values. If it removes a nonzero component, at least one singular value falls strictly. The same argument applies to row means.
+Every positive penalty centers the fitted interaction across both units and dates. For example, let \(\Pi\) be the orthogonal projection that subtracts column means. The fixed effects absorb \(L-\Pi L\), leaving the residuals unchanged. Since \(L^\top L-L^\top\Pi L=L^\top(\mathrm{Id}-\Pi)L\) is positive semidefinite, centering can only reduce the singular values. If it removes a nonzero component, at least one singular value falls strictly. The same argument applies to row means.
 
 We can therefore minimize over the fixed effects first and work with the observed contrasts from Section 2. This change of basis preserves the singular values of the centered interaction. Moreover, the weights of \(U\) in (3) lie in the space of the observed additive fit. The normal equations for the fixed effects imply that every fitted matrix gives the same reference value \(U(Y)\). All variation in the estimated target along the penalty path comes from the missing interactions in (3).
 
@@ -301,13 +301,13 @@ The weights \(a_i,b_j\) are of order \(n^{-1/2}\) or smaller. Each nonterminal m
 \]
 The reference \(U(Y)\) differs from its clean value by \(O_p((\sigma+\Delta)/n)\). For \(s,\Delta=o(n)\), fixed noise and sufficiently small \(\epsilon\) relative to \(g\), the interval therefore misses the target by a fixed margin with probability tending to one. At \(s=n^{3/8}\) and \(\Delta=0\), Theorem 2 still gives a consistent procedure using these same observations.
 
-**Why the projection restriction matters.** A four-slice example illustrates how nuclear-norm completion can succeed even with weak overlap. Keep the strong center and the weak first link. Give the third row and time slices loading \(b\), with \(0<b<1\), along a central direction, and set the terminal loadings to zero. The interaction at the third pair of mean directions is missing. On the plane spanned by the central direction and the third mean direction, consider the matrix
+**Why the projection restriction matters.** A four-slice example illustrates how nuclear-norm completion can succeed even with weak overlap. Keep the strong center and the weak first link. Give the third row and time slices loading \(\kappa\), with \(0<\kappa<1\), along a central direction, and set the terminal loadings to zero. The interaction at the third pair of mean directions is missing. On the plane spanned by the central direction and the third mean direction, consider the matrix
 \[
- \begin{pmatrix}1-b^2&b\\ b&0\end{pmatrix}.
+ \begin{pmatrix}1-\kappa^2&\kappa\\ \kappa&0\end{pmatrix}.
 \]
-Its lower-right zero respects the observation pattern. The eigenvalues are \(1\) and \(-b^2\), and the eigenvector for \(1\) is proportional to \((1,b)\). Extend this matrix by the identity on the other active observed directions and by zero on the remaining directions. The resulting matrix serves as a dual certificate for the nuclear norm.
+Its lower-right zero respects the observation pattern. The eigenvalues are \(1\) and \(-\kappa^2\), and the eigenvector for \(1\) is proportional to \((1,\kappa)\). Extend this matrix by the identity on the other active observed directions and by zero on the remaining directions. The resulting matrix serves as a dual certificate for the nuclear norm.
 
-To sketch the argument, the first two observed slices determine the leading subspace with a bounded inverse on their leading square. For \(\sqrt n\ll\lambda\ll n\), comparing the objective with the true interaction gives \(o_p(n)\) slack in the nuclear-norm bound from the certificate and \(o_p(n)\) observed Frobenius error. The gap \(1-b^2\) controls the component outside the leading subspace. The observed square controls the component within it. The resulting \(o_p(n)\) interaction error contributes \(o_p(1)\) to the target mean.
+To sketch the argument, the first two observed slices determine the leading subspace with a bounded inverse on their leading square. For \(\sqrt n\ll\lambda\ll n\), comparing the objective with the true interaction gives \(o_p(n)\) slack in the nuclear-norm bound from the certificate and \(o_p(n)\) observed Frobenius error. The gap \(1-\kappa^2\) controls the component outside the leading subspace. The observed square controls the component within it. The resulting \(o_p(n)\) interaction error contributes \(o_p(1)\) to the target mean.
 
 **Using an auxiliary estimate.** Suppose a confidence interval for \(\mu\) lies entirely above \(U(Y)+C(Y)\). Whenever the interval covers \(\mu\), its lower endpoint lies closer to \(\mu\) than every positive-penalty estimate. The upper endpoint gives the corresponding improvement for an interval entirely below \(U(Y)-C(Y)\). When the intervals overlap, this comparison leaves the ranking open. Applying the argument requires a credible assessment of uncertainty in the auxiliary estimate.
 
