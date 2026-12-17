@@ -1,0 +1,9 @@
+/original/
+/notes/
+.DS_Store
+__pycache__/
+*.pyc
+.mpl/
+*.xlsx
+/fresh_full/
+/fresh_ablation/

@@ -1,0 +1,8 @@
+fraction,without_li_mse,paired,recalibrated
+0.01,5.210735382517122e-05,False,True
+0.03,5.2365058099340454e-05,False,False
+0.07,5.461908292693075e-05,False,False
+0.15,5.4278037432992494e-05,True,False
+0.3,5.320627246608664e-05,False,False
+0.6,5.510544811109831e-05,False,False
+1.0,5.724815885070955e-05,False,False
